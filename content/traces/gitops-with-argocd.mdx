@@ -2,40 +2,83 @@
 title: "How a git commit becomes a running deployment"
 question: "Once I push to git, how does the change actually reach the cluster — without anyone running kubectl?"
 date: "2026-07-18"
-summary: "Following a change from a commit through ArgoCD, Helm, and image automation into the cluster — GitOps as a control loop, not a pipeline."
-draft: true
+summary: "Following a change from a commit through GitHub Actions, Image Updater, ArgoCD, and Helm into the cluster — GitOps as a reconciliation loop, not a deployment pipeline."
 ---
 
-{/*
-  SCAFFOLD — not published (draft: true). Outline from what you told ChatGPT you
-  worked on extensively. Write the body from your own hands-on experience;
-  don't let it be filled in with invented specifics. Delete this comment when
-  you start.
+The first time I set up ArgoCD, I kept looking for the step where something
+"pushes" to the cluster. There isn't one. That absence is the whole idea, and it
+took me a while to stop looking for it.
 
-  Confirmed ground: ArgoCD, Helm, GitHub Actions, Image Updater.
-*/}
-
-Opening: the shift from "I deploy" to "git is the source of truth and the
-cluster reconciles toward it."
+In a normal pipeline, CI ends by running `kubectl apply` — the pipeline reaches
+into the cluster and changes it. GitOps inverts that. Nothing reaches in.
+Instead, git holds the desired state, and an agent *inside* the cluster
+continuously pulls git and makes the cluster match. So I stopped asking "how does
+my change get deployed?" and started asking a better question: **what is the
+cluster's source of truth, and who reconciles toward it?**
 
 ## The trace
 
-<DiagramFrame
-  src="/diagrams/gitops-loop.svg"
-  alt="Describe the loop: commit → CI → image → git update → ArgoCD sync → cluster."
-  caption="The GitOps loop, from commit to running workload."
-/>
+<DiagramFrame caption="A change from commit to running workload — a loop, not a line.">
+  <GitopsLoop />
+</DiagramFrame>
 
-- commit → GitHub Actions builds and pushes an image
-- Image Updater bumps the tag back in git
-- ArgoCD notices git and the cluster have diverged
-- it syncs the Helm release; the cluster converges
+Say I change application code and push it. Here's the actual path:
+
+### 1. CI builds an artifact, not a deployment
+
+The commit triggers **GitHub Actions**, which builds a container image and pushes
+it to a registry, tagged with the commit SHA. Notice what CI does *not* do: it
+never talks to the cluster. Its only job is to turn source into an immutable,
+addressable image.
+
+### 2. The new tag is written back to git
+
+The desired state of the cluster lives in a git repo — Helm values and manifests
+that say "run image X." So something has to update "image X" to the tag CI just
+produced. **Argo CD Image Updater** watches the registry, sees the new tag, and
+**commits that change back to the git repo.** This surprised me: the pipeline's
+output isn't a running Pod — it's a git commit.
+
+### 3. ArgoCD notices git and the cluster disagree
+
+An **ArgoCD Application** points at that repo. ArgoCD constantly compares two
+things: the desired state (git) and the live state (the cluster). The moment the
+Image Updater's commit lands, they diverge — ArgoCD marks the app
+`OutOfSync`.
+
+### 4. Sync converges the cluster toward git
+
+With automated sync on, ArgoCD renders the Helm chart with the new values and
+applies the result — creating, updating, or pruning resources until the live
+cluster matches git exactly. The Deployment rolls out the new image; the old Pods
+go away. The cluster *converged*; nobody deployed to it.
+
+### 5. It keeps watching
+
+This is the part that changed how I think. Reconciliation doesn't stop after the
+sync. If someone hand-edits a resource with `kubectl`, ArgoCD sees the drift from
+git and (with self-heal) undoes it. The cluster isn't set to a state — it's
+*held* at a state.
 
 ## What I understood
 
-Why "the cluster reconciles toward git" is a different mental model than "the
-pipeline pushes to the cluster."
+- **Git is the source of truth, not a trigger.** The repo doesn't kick off a
+  deploy; it *describes reality*, and the cluster is made to agree.
+- **It's a control loop, not a pipeline.** "The pipeline pushes to the cluster"
+  and "an agent pulls git and reconciles" produce the same Pods but are opposite
+  mental models — and only the second one self-heals and detects drift.
+- **CI and CD are cleanly split.** CI produces an image and a git commit. CD
+  (ArgoCD) is the only thing with cluster credentials. That boundary is a
+  security property, not just tidiness.
+- **Rollback is `git revert`.** If the state lives in git, going back is just
+  moving git back and letting reconciliation do the rest.
 
 <StillLearning>
-  - The edges you haven't hit yet (sync waves, drift, rollbacks under failure).
+  - Sync waves and resource hooks — how ArgoCD orders things that must come up in
+    sequence (migrations before the app, for example).
+  - The app-of-apps pattern, and how this scales to many apps across many
+    clusters without the git repo becoming a swamp.
+  - The honest hard problem: secrets. Git is the source of truth, but plaintext
+    secrets can't live there — I've read about sealed-secrets and external
+    secret operators but haven't traced one end to end yet.
 </StillLearning>

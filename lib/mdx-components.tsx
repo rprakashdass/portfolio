@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { DiagramFrame } from "@/components/site/DiagramFrame";
 import { PacketJourney } from "@/components/diagrams/PacketJourney";
+import { GitopsLoop } from "@/components/diagrams/GitopsLoop";
+import { KubernetesApply } from "@/components/diagrams/KubernetesApply";
 
 /** Internal links navigate client-side; external links behave normally. */
 function Anchor({
@@ -41,5 +43,7 @@ export const mdxComponents = {
   a: Anchor,
   DiagramFrame,
   PacketJourney,
+  GitopsLoop,
+  KubernetesApply,
   StillLearning,
 };
