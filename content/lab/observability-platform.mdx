@@ -1,0 +1,24 @@
+---
+title: "Observability platform"
+date: "2026-05-01"
+summary: "Building a real metrics–logs–traces stack from the ground up, to understand how production systems are actually watched."
+draft: true
+# TODO(prakash): confirm the date, add whether this was at work or in the lab
+# (keep it non-proprietary), and flip draft:false when ready.
+---
+
+## What I built
+
+An observability stack on the Grafana ecosystem: Prometheus and Mimir for
+metrics, Loki for logs, Tempo for traces, Alloy for collection, and
+OpenTelemetry for instrumentation.
+
+## Why
+
+You can't operate what you can't see. I wanted to understand how metrics, logs,
+and traces actually fit together — not just wire up a dashboard and move on.
+
+## What I understood
+
+Metrics, logs, and traces answer different questions; the real skill is knowing
+which one to reach for, and making all three point at the same moment in time.

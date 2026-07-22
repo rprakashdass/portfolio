@@ -1,0 +1,41 @@
+---
+title: "What actually happens inside Kubernetes"
+question: "When I apply a manifest, what really happens between kubectl and a running Pod?"
+date: "2026-07-20"
+summary: "Following an apply through the API server, scheduler, kubelet, CoreDNS, and the Pod lifecycle — the control loop underneath the abstraction."
+draft: true
+---
+
+{/*
+  SCAFFOLD — not published (draft: true). This is an outline built from topics
+  you told ChatGPT you explored deeply. WRITE THE BODY IN YOUR OWN WORDS from
+  your own understanding. Do not let me (or any model) invent the mechanics —
+  trace it, confirm it, then write it. Delete this comment when you start.
+
+  Confirmed ground you covered: kube-scheduler responsibilities, CoreDNS,
+  kubelet, Pod lifecycle, controllers, CNI, health checks.
+*/}
+
+Opening: what made you stop trusting "it just schedules the Pod" and look inside.
+
+## The trace
+
+<DiagramFrame
+  src="/diagrams/kubernetes-apply.svg"
+  alt="Describe the apply path from kubectl through the API server, scheduler, and kubelet."
+  caption="From kubectl apply to a running Pod."
+/>
+
+- kubectl → API server (validation, etcd)
+- controllers notice the desired state
+- kube-scheduler picks a node
+- kubelet on that node makes it real
+- CoreDNS, health checks, the Pod lifecycle
+
+## What I understood
+
+Your real takeaways.
+
+<StillLearning>
+  - Control-plane implementation details you haven't gone into yet.
+</StillLearning>

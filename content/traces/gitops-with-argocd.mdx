@@ -1,0 +1,41 @@
+---
+title: "How a git commit becomes a running deployment"
+question: "Once I push to git, how does the change actually reach the cluster — without anyone running kubectl?"
+date: "2026-07-18"
+summary: "Following a change from a commit through ArgoCD, Helm, and image automation into the cluster — GitOps as a control loop, not a pipeline."
+draft: true
+---
+
+{/*
+  SCAFFOLD — not published (draft: true). Outline from what you told ChatGPT you
+  worked on extensively. Write the body from your own hands-on experience;
+  don't let it be filled in with invented specifics. Delete this comment when
+  you start.
+
+  Confirmed ground: ArgoCD, Helm, GitHub Actions, Image Updater.
+*/}
+
+Opening: the shift from "I deploy" to "git is the source of truth and the
+cluster reconciles toward it."
+
+## The trace
+
+<DiagramFrame
+  src="/diagrams/gitops-loop.svg"
+  alt="Describe the loop: commit → CI → image → git update → ArgoCD sync → cluster."
+  caption="The GitOps loop, from commit to running workload."
+/>
+
+- commit → GitHub Actions builds and pushes an image
+- Image Updater bumps the tag back in git
+- ArgoCD notices git and the cluster have diverged
+- it syncs the Helm release; the cluster converges
+
+## What I understood
+
+Why "the cluster reconciles toward git" is a different mental model than "the
+pipeline pushes to the cluster."
+
+<StillLearning>
+  - The edges you haven't hit yet (sync waves, drift, rollbacks under failure).
+</StillLearning>

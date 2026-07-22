@@ -1,20 +1,24 @@
 ---
 title: "Home lab"
-date: "2026-07-01"
-summary: "A small personal environment for breaking Kubernetes on purpose — the place most of my traces start."
-draft: true
+date: "2026-06-01"
+summary: "A Kubernetes cluster on an old laptop, where I break things on purpose — the place most of my traces start."
 ---
-
-{/* TODO(prakash): this entry is a stub — describe your actual home lab hardware/setup, what runs on it, and one thing that broke. Set draft: false when ready. */}
 
 ## What I built
 
-My personal infrastructure playground: a small Kubernetes cluster where I can break things without a pager going off.
+My personal infrastructure playground: Minikube and k3s clusters running on an
+old laptop, wired up with ArgoCD, Helm, and GitOps workflows — a place to break
+Kubernetes without a pager going off.
 
 ## Why
 
-Work clusters are for working. Understanding needs a place where failure is free.
+Work clusters are for working. Understanding needs somewhere failure is free.
 
-## What broke
+## What I'm exploring here
 
-Everything, eventually. That's the point — each breakage becomes a trace.
+- GitOps delivery with ArgoCD and Helm
+- The Gateway API on k3s
+- Whatever networking question the last trace left open
+
+{/* TODO(prakash): add the real specs (the laptop, the CPU/RAM) and one concrete
+    thing that broke and what you learned — that's the part people remember. */}
