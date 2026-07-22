@@ -79,6 +79,17 @@ export function getLabEntry(slug: string) {
   return getLabEntries().find((t) => t.slug === slug) ?? null;
 }
 
+/** Singleton prose pages (now, uses, …) — one MDX file each, in content/pages. */
+export function getPage(name: string): {
+  data: Record<string, unknown>;
+  content: string;
+} | null {
+  const full = path.join(CONTENT_DIR, "pages", `${name}.mdx`);
+  if (!fs.existsSync(full)) return null;
+  const { data, content } = matter(fs.readFileSync(full, "utf8"));
+  return { data, content };
+}
+
 export function getLogMonths(): LogMonth[] {
   return readDir("log")
     .map(({ slug, data, content }) => ({

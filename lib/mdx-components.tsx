@@ -1,5 +1,26 @@
+import Link from "next/link";
 import { DiagramFrame } from "@/components/site/DiagramFrame";
 import { PacketJourney } from "@/components/diagrams/PacketJourney";
+
+/** Internal links navigate client-side; external links behave normally. */
+function Anchor({
+  href = "",
+  children,
+  ...props
+}: React.AnchorHTMLAttributes<HTMLAnchorElement>) {
+  if (href.startsWith("/")) {
+    return (
+      <Link href={href} {...props}>
+        {children}
+      </Link>
+    );
+  }
+  return (
+    <a href={href} {...props}>
+      {children}
+    </a>
+  );
+}
 
 /**
  * "What I still don't know" — the mandatory closing callout of every trace.
@@ -17,6 +38,7 @@ function StillLearning({ children }: { children: React.ReactNode }) {
 }
 
 export const mdxComponents = {
+  a: Anchor,
   DiagramFrame,
   PacketJourney,
   StillLearning,

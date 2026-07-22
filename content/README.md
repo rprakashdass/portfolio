@@ -9,6 +9,7 @@ content/
   traces/   → the diagram-first deep dives (your flagship writing)
   log/      → short "what I'm learning" notes, one file per month
   lab/      → projects, home-lab experiments, open source
+  pages/    → singleton pages you edit in place (now.mdx, uses.mdx)
   _templates/ → copy these to start a new entry (never shown on the site)
 ```
 
