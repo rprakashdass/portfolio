@@ -1,66 +1,69 @@
 import type { Metadata } from "next";
-import { DM_Sans } from "next/font/google";
-import "./globals.css";
-import clsx from 'clsx';
+import { Inter, JetBrains_Mono } from "next/font/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import "./globals.css";
+import { ThemeProvider } from "./provider";
+import { Nav } from "@/components/site/Nav";
+import { Footer } from "@/components/site/Footer";
+import { site } from "@/lib/site";
 
-// font
-const dmSans = DM_Sans({ subsets: ["latin"] });
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  title: "R Prakash Dass | Student | Aspiring Software Developer | Full Stack",
-  description: "Explore the professional portfolio of R Prakash Dass, a skilled software developer, AI/ML specialist, and community leader with expertise in web development, artificial intelligence, and innovative solutions.",
-  keywords: [
-    "Prakash Dass R",
-    "rprakashdass",
-    "prakash",
-    "dass",
-    "modern portfolio",
-    "portfolio example",
-    "Portfolio",
-    "Software Developer",
-    "AI Specialist",
-    "Machine Learning",
-    "Artificial Intelligence",
-    "Web Development",
-    "Frontend Developer",
-    "Backend Developer",
-    "Full-Stack Developer",
-    "JavaScript",
-    "React",
-    "Next.js",
-    "AI/ML Projects",
-    "Deep Learning",
-    "Computer Vision",
-    "Data Science",
-    "Professional Portfolio",
-    "Tech Enthusiast",
-    "Community Leader",
-    "Innovative Solutions",
-    "Technology",
-    "Software Engineering",
-    "Coding",
-    "Programming",
-    "Tech Projects",
-    "Project Showcase",
-  ],
+  metadataBase: new URL(site.url),
+  title: {
+    default: `${site.name} — Platform Engineer`,
+    template: `%s — ${site.shortName}`,
+  },
+  description: site.supportLine,
+  openGraph: {
+    type: "website",
+    url: site.url,
+    siteName: site.shortName,
+    title: `${site.name} — Platform Engineer`,
+    description: site.supportLine,
+  },
+  alternates: {
+    types: { "application/rss+xml": "/rss.xml" },
+  },
 };
 
-
-// Root layout for the application
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={clsx(dmSans.className, "antialiased")}>
-      <head>
-        <link rel="icon" href="favicon2.png"></link>
-      </head>
-      <body>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${inter.variable} ${jetbrainsMono.variable} antialiased`}
+    >
+      <body className="flex min-h-screen flex-col font-sans">
+        <ThemeProvider>
+          <a
+            href="#main"
+            className="sr-only focus:not-sr-only focus:absolute focus:left-6 focus:top-6 focus:z-50 focus:bg-paper focus:px-3 focus:py-2 focus:font-mono focus:text-sm"
+          >
+            Skip to content
+          </a>
+          <Nav />
+          <main id="main" className="flex-1">
+            {children}
+          </main>
+          <Footer />
+        </ThemeProvider>
         <SpeedInsights />
-        {children}
       </body>
     </html>
   );

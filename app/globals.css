@@ -2,107 +2,183 @@
 @tailwind components;
 @tailwind utilities;
 
-/* color palette */
-/* 1. #000000 */
-/* 2. 200D42 */
-/* 3. 4F21A1 */
-/* 4. A46EDB */
+/* ── Design tokens ─────────────────────────────────────────────── */
+:root {
+  --color-paper: #fafaf7;
+  --color-surface: #f2f2ee;
+  --color-ink: #1a1a1a;
+  --color-muted: #6b6b66;
+  --color-hairline: #e5e5e0;
+  --color-signal: #00b368;
+}
+
+.dark {
+  --color-paper: #111214;
+  --color-surface: #191a1d;
+  --color-ink: #e8e8e4;
+  --color-muted: #9a9a94;
+  --color-hairline: #26272b;
+  --color-signal: #2bd98a;
+}
+
+/* ── Base ──────────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
 
 body {
-  color: #fff;
-  background-color: #000000;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-feature-settings: "kern", "liga";
+  text-rendering: optimizeLegibility;
 }
 
-.heading {
-  margin: 3rem 0rem;
+::selection {
+  background: var(--color-signal);
+  color: var(--color-paper);
 }
 
-.heading-purple{
-  color: #aa5397;
+:focus-visible {
+  outline: 2px solid var(--color-signal);
+  outline-offset: 2px;
 }
 
-.hero-gradient {
-  background-image: linear-gradient(
-    to bottom,
-    #000000,
-    #200d42 34%,
-    #4f21a1 65%,
-    #a46edb 82%
-  );
+/* ── Prose (trace / log / page bodies) ─────────────────────────── */
+.prose-trace {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+.prose-trace > * + * {
+  margin-top: 1.25rem;
+}
+.prose-trace h2 {
+  font-family: var(--font-mono);
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-top: 3rem;
+  letter-spacing: -0.01em;
+}
+.prose-trace h3 {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 600;
+  margin-top: 2rem;
+}
+.prose-trace a {
+  color: var(--color-signal);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--color-signal) 40%, transparent);
+  text-underline-offset: 3px;
+}
+.prose-trace a:hover {
+  text-decoration-color: var(--color-signal);
+}
+.prose-trace strong {
+  font-weight: 600;
+}
+.prose-trace ul,
+.prose-trace ol {
+  padding-left: 1.5rem;
+}
+.prose-trace ul {
+  list-style: disc;
+}
+.prose-trace ol {
+  list-style: decimal;
+}
+.prose-trace li + li {
+  margin-top: 0.5rem;
+}
+.prose-trace blockquote {
+  border-left: 2px solid var(--color-hairline);
+  padding-left: 1.25rem;
+  color: var(--color-muted);
+}
+.prose-trace code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  background: var(--color-surface);
+  border: 1px solid var(--color-hairline);
+  border-radius: 4px;
+  padding: 0.125rem 0.375rem;
+}
+.prose-trace pre {
+  background: var(--color-surface);
+  border: 1px solid var(--color-hairline);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.prose-trace pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: inherit;
+}
+.prose-trace hr {
+  border: none;
+  border-top: 1px solid var(--color-hairline);
+  margin: 3rem 0;
 }
 
-/* education gradient */
-
-.education-gradient {
-  background-image: linear-gradient(to right, #a16cad, #3c0153, #1a1a40);
+/* ── Self-drawing diagrams ─────────────────────────────────────── */
+.diagram-draw path,
+.diagram-draw line,
+.diagram-draw polyline,
+.diagram-draw rect,
+.diagram-draw circle,
+.diagram-draw ellipse {
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
 }
-
-@keyframes education-gradient {
-  0% {
-    background-position: 0% 50%;
+.diagram-draw.is-drawn path,
+.diagram-draw.is-drawn line,
+.diagram-draw.is-drawn polyline,
+.diagram-draw.is-drawn rect,
+.diagram-draw.is-drawn circle,
+.diagram-draw.is-drawn ellipse {
+  animation: diagram-stroke 2.4s ease-out forwards;
+}
+.diagram-draw text {
+  opacity: 0;
+}
+.diagram-draw.is-drawn text {
+  animation: diagram-text 0.6s ease-out 1.2s forwards;
+}
+@keyframes diagram-stroke {
+  to {
+    stroke-dashoffset: 0;
   }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
 }
-
-.animate-education-gradient {
-  animation: education-gradient 7s ease infinite;
-  background-size: 200% 100%;
-}
-
-/* gradients */
-
-.section-gradient {
-  background-image: linear-gradient(to right, #050505, #0b080c);
-}
-
-.rainbow-gradient {
-  background-image: linear-gradient(
-    to right,
-    #787aff,
-    #fb93d0,
-    #ffdd99,
-    #c3f0b2,
-    #2fd8fe
-  );
-}
-
-.heading {
-  text-align: center;
-  font-weight: bold;
-  font-size: 2rem;
-}
-
-.highlight-text {
-  color: transparent;
-  background-clip: text;
-  background-image: linear-gradient(to right, #a855f7, #a855f7, #ef4444);
-}
-
-/* skill section */
-@keyframes skill-gradient {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
+@keyframes diagram-text {
+  to {
+    opacity: 1;
   }
 }
 
-.animate-skill-gradient {
-  animation: skill-gradient 10s ease infinite;
-  background-size: 200% 100%;
-}
-
-/* Footer */
-
-.footer-gradient {
-  background-image: linear-gradient(to top, #5d2ca8, #000000);
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+  .diagram-draw path,
+  .diagram-draw line,
+  .diagram-draw polyline,
+  .diagram-draw rect,
+  .diagram-draw circle,
+  .diagram-draw ellipse {
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+  }
+  .diagram-draw text {
+    opacity: 1;
+  }
 }

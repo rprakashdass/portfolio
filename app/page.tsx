@@ -1,155 +1,123 @@
-"use client";
-import { motion } from "framer-motion";
-import Hero from "@/components/Hero";
-import Projects from "@/components/Projects";
-import { FloatingNav } from "@/components/ui/FloatingNav";
-import { navItems } from "@/data";
-import Footer from "@/components/Footer";
-import Skills from "@/components/SkillsShowcase";
-import LinkTree from "@/components/LinkTree";
-import { ProductCard } from "@/components/ProductCard";
-import ResumeSection from "@/components/ResumeSection";
-import { FaArrowRight } from "react-icons/fa6";
-import DevGuidesContributions from "@/components/DevGuidesContributions";
-import NeonCursor from "@/components/ui/CanvasCursor/NeonCursor";
-import ExperienceSection from "@/components/ExperienceSection";
-import CertificationsSection from "@/components/CertificationsSection";
-import HackathonsSection from "@/components/HackathonsSection";
-import EventsSection from "@/components/EventsSection";
-import SectionWrapper from "@/components/utility/SectionWrapper";
+import Link from "next/link";
+import { getTraces, getLogMonths } from "@/lib/content";
+import { site } from "@/lib/site";
 
-export default function Home() {
+function latestLogEntries(limit: number) {
+  const months = getLogMonths();
+  const entries: { date: string; text: string }[] = [];
+  for (const month of months) {
+    const parts = month.content.split(/^## /m).slice(1);
+    for (const part of parts) {
+      const [heading, ...rest] = part.split("\n");
+      const text = rest.join(" ").replace(/\{\/\*[\s\S]*?\*\/\}/g, "").trim();
+      entries.push({ date: heading.trim(), text });
+      if (entries.length >= limit) return entries;
+    }
+  }
+  return entries;
+}
+
+export default function HomePage() {
+  const featured = getTraces()[0];
+  const logEntries = latestLogEntries(3);
+
   return (
-    <main className="relative flex flex-col justify-center items-center mx-auto overflow-clip">
-      <div className="w-full">
-        {/* Floating navigation */}
-        <FloatingNav navItems={navItems} />
-        <div className="sm:block hidden">
-          <NeonCursor />
+    <div className="mx-auto w-full max-w-prose px-6">
+      {/* Identity */}
+      <section className="pb-24 pt-16 sm:pt-24">
+        <h1 className="font-mono text-2xl font-semibold tracking-tight sm:text-3xl">
+          {site.tagline}
+          <span
+            aria-hidden
+            className="ml-1 inline-block h-[1.1em] w-[0.55em] translate-y-[0.15em] animate-blink bg-signal"
+          />
+        </h1>
+        <p className="mt-6 text-lg leading-relaxed text-muted">
+          I&apos;m <span className="text-ink">{site.shortName}</span>, a
+          platform engineer. I trace systems until I understand them — then I
+          draw what I found.
+        </p>
+
+        {/* The fork */}
+        <div className="mt-10 flex flex-col gap-3 font-mono text-sm sm:flex-row">
+          <Link
+            href="/traces"
+            className="rounded-md border border-hairline px-4 py-3 transition-colors hover:border-signal hover:text-signal"
+          >
+            Here for the systems? → Traces
+          </Link>
+          <Link
+            href="/work"
+            className="rounded-md border border-hairline px-4 py-3 text-muted transition-colors hover:border-signal hover:text-signal"
+          >
+            Evaluating me? → Work
+          </Link>
         </div>
+      </section>
 
-        {/* Hero Section - Full width for design impact */}
-        <SectionWrapper 
-          id="about" 
-          maxWidth="wide" 
-          spacing="compact"
-          className=""
-          motionProps={{
-            initial: { opacity: 0, y: -50 },
-            whileInView: { opacity: 1, y: 0 },
-            transition: { duration: 0.8 },
-            viewport: { once: false }
-          }}
-        >
-          <Hero />
-        </SectionWrapper>
+      {/* Featured trace */}
+      {featured && (
+        <section className="border-t border-hairline py-16">
+          <p className="font-mono text-xs uppercase tracking-wider text-muted">
+            Latest trace
+          </p>
+          <Link href={`/traces/${featured.slug}`} className="group mt-4 block">
+            <h2 className="font-mono text-xl font-semibold group-hover:text-signal">
+              {featured.question}
+            </h2>
+            <p className="mt-3 leading-relaxed text-muted">
+              {featured.summary}
+            </p>
+            <p className="mt-4 font-mono text-sm text-signal">
+              Follow the packet →
+            </p>
+          </Link>
+        </section>
+      )}
 
-        {/* Bug Report Banner - Consistent spacing */}
-        <div className="py-8 px-4">
-          <div className="max-w-7xl mx-auto flex justify-center">
-            <a
-              href="https://github.com/rprakashdass/portfolio/issues"
-              className="inline-flex items-center gap-2 border-orange-400/30 p-2 border rounded-md text-center group hover:border-orange-400/60 transition-colors"
-            >
-              <span className="bg-clip-text bg-gradient-to-r from-orange-400 to-red-400 text-transparent">
-                Found an issue? Report it here{" "}
-              </span>
-              <span className="inline-flex items-center gap-2 underline text-orange-400">
-                Report Bug
-                <FaArrowRight className="transform transition-transform group-hover:translate-x-2 duration-300" />
-              </span>
-            </a>
-          </div>
-        </div>
+      {/* Log pulse */}
+      {logEntries.length > 0 && (
+        <section className="border-t border-hairline py-16">
+          <p className="font-mono text-xs uppercase tracking-wider text-muted">
+            From the log
+          </p>
+          <ul className="mt-6 space-y-5">
+            {logEntries.map((entry) => (
+              <li key={entry.date} className="flex gap-4">
+                <span className="shrink-0 font-mono text-xs leading-6 text-muted">
+                  {entry.date}
+                </span>
+                <p className="text-sm leading-6">
+                  {entry.text.length > 160
+                    ? entry.text.slice(0, 160) + "…"
+                    : entry.text}
+                </p>
+              </li>
+            ))}
+          </ul>
+          <Link
+            href="/log"
+            className="mt-6 inline-block font-mono text-sm text-signal"
+          >
+            Full log →
+          </Link>
+        </section>
+      )}
 
-        {/* Projects Section */}
-        <SectionWrapper 
-          id="projects"
-          motionProps={{
-            initial: { opacity: 0, x: -100 },
-            whileInView: { opacity: 1, x: 0 },
-            transition: { duration: 0.5, delay: 0.25 }
-          }}
-        >
-          <Projects />
-        </SectionWrapper>
-
-        {/* Products Section */}
-        <SectionWrapper 
-          id="products"
-          motionProps={{
-            initial: { opacity: 0, scale: 0.95 },
-            whileInView: { opacity: 1, scale: 1 },
-            transition: { duration: 0.8, delay: 0.25 },
-            viewport: { once: false }
-          }}
-        >
-          <ProductCard />
-        </SectionWrapper>
-
-        {/* Experience Section */}
-        <SectionWrapper 
-          id="experience"
-          motionProps={{
-            initial: { opacity: 0, y: 50, scale: 0.95 },
-            whileInView: { opacity: 1, y: 0, scale: 1 },
-            transition: { duration: 0.6, ease: "easeOut" },
-            viewport: { once: false }
-          }}
-        >
-          <ExperienceSection />
-        </SectionWrapper>
-
-        {/* Certifications Section */}
-        <SectionWrapper id="certifications">
-          <CertificationsSection />
-        </SectionWrapper>
-
-        {/* Hackathons Section */}
-        <SectionWrapper id="hackathons">
-          <HackathonsSection />
-        </SectionWrapper>
-
-        {/* Events Section */}
-        <SectionWrapper id="events">
-          <EventsSection />
-        </SectionWrapper>
-
-        {/* Skills Section */}
-        <SectionWrapper id="skills">
-          <Skills />
-        </SectionWrapper>
-
-        {/* Contributions Section */}
-        <SectionWrapper id="contributions">
-          <DevGuidesContributions />
-        </SectionWrapper>
-
-        {/* Resume and Link Tree - Full width for design */}
-        <SectionWrapper 
-          id="social-media" 
-          maxWidth="wide"
-          className=""
-        >
-          <ResumeSection />
-          <LinkTree />
-        </SectionWrapper>
-
-        {/* Footer - Full width with custom gradient */}
-        <SectionWrapper 
-          id="contact" 
-          maxWidth="wide"
-          className="footer-gradient"
-          motionProps={{
-            initial: { opacity: 0 },
-            whileInView: { opacity: 1 },
-            transition: { duration: 0.5, delay: 0.25 },
-            viewport: { once: false }
-          }}
-        >
-          <Footer />
-        </SectionWrapper>
-      </div>
-    </main>
+      {/* Human strip */}
+      <section className="border-t border-hairline py-16">
+        <p className="leading-relaxed text-muted">
+          Away from the terminal I volunteer with Rotaract, travel with a
+          camera, and believe engineering only matters when it quietly makes
+          someone&apos;s life better.{" "}
+          <Link
+            href="/about"
+            className="text-signal underline underline-offset-4"
+          >
+            More about me
+          </Link>
+        </p>
+      </section>
+    </div>
   );
 }
