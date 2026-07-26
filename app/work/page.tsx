@@ -67,7 +67,7 @@ export default function WorkPage() {
       {data.history && data.history.length > 0 && (
         <section className="mt-12">
           <h2 className="font-mono text-xs uppercase tracking-wider text-muted">
-            Before
+            Community &amp; leadership
           </h2>
           <ul className="mt-3 space-y-6">
             {data.history.map((job) => (
@@ -78,9 +78,11 @@ export default function WorkPage() {
                     {job.period}
                   </span>
                 </p>
-                <p className="mt-1 text-sm leading-relaxed text-muted">
-                  {job.note}
-                </p>
+                {job.note && (
+                  <p className="mt-1 text-sm leading-relaxed text-muted">
+                    {job.note}
+                  </p>
+                )}
               </li>
             ))}
           </ul>
