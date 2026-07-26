@@ -20,7 +20,7 @@ export function IsolatedClusters() {
       viewBox="0 0 860 440"
       role="img"
       aria-label="Inside one terminal, two tmux sessions run side by side: k8s-dev with HTTPS_PROXY set to localhost:8891, and k8s-prod set to localhost:8883. Each session's proxy points to its own IAP tunnel — one to the dev bastion, one to the prod bastion — which reach the dev and prod GKE clusters respectively. The proxy is scoped per session, so a command in one can never reach the other cluster."
-      className="mx-auto h-auto w-full min-w-[640px] max-w-[820px]"
+      className="mx-auto h-auto w-full min-w-[560px] max-w-[820px]"
     >
       {/* terminal container */}
       <rect x="30" y="28" width="800" height="190" {...box} stroke={muted} />

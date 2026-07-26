@@ -32,7 +32,7 @@ export function PacketJourney() {
       viewBox="0 0 880 320"
       role="img"
       aria-label="A packet enters a Kubernetes node at eth0, passes through iptables where conntrack and kube-proxy DNAT rewrite the Service IP to a Pod IP, crosses the CNI bridge into a veth pair, and arrives at the application socket inside the Pod's network namespace."
-      className="mx-auto h-auto w-full min-w-[640px] max-w-[820px]"
+      className="mx-auto h-auto w-full min-w-[560px] max-w-[820px]"
     >
       {/* node boundary */}
       <rect x="70" y="20" width="790" height="280" {...box} stroke={muted} />

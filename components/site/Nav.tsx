@@ -9,7 +9,7 @@ export function Nav() {
   const pathname = usePathname();
 
   return (
-    <header className="mx-auto flex w-full max-w-bleed items-center justify-between px-6 py-8">
+    <header className="mx-auto flex w-full max-w-prose items-center justify-between px-6 py-8">
       <Link
         href="/"
         className="font-mono text-sm font-semibold tracking-tight text-ink"

@@ -19,7 +19,7 @@ export function KubernetesApply() {
       viewBox="0 0 900 300"
       role="img"
       aria-label="kubectl apply sends a manifest to the API server, which validates it and persists it to etcd. Controllers notice the new desired state and create Pod objects; the scheduler assigns each Pod to a node; the kubelet on that node calls the container runtime to pull images and start the containers until the Pod is running."
-      className="mx-auto h-auto w-full min-w-[640px] max-w-[860px]"
+      className="mx-auto h-auto w-full min-w-[560px] max-w-[860px]"
     >
       {/* main row */}
       <rect x="20" y="92" width="110" height="58" {...box} />

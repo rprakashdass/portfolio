@@ -19,7 +19,7 @@ export function GitopsLoop() {
       viewBox="0 0 880 380"
       role="img"
       aria-label="A commit triggers GitHub Actions to build and push an image; Image Updater commits the new tag back to the git repo, which holds desired state. ArgoCD watches the repo, compares it against the live cluster, and syncs the Helm release so the cluster converges to what git describes; it keeps observing the cluster for drift."
-      className="mx-auto h-auto w-full min-w-[640px] max-w-[840px]"
+      className="mx-auto h-auto w-full min-w-[560px] max-w-[840px]"
     >
       {/* git hub */}
       <rect x="40" y="156" width="150" height="68" {...box} stroke={signal} />

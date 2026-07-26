@@ -43,10 +43,7 @@ export function DiagramFrame({
   }, []);
 
   return (
-    <figure
-      ref={ref}
-      className="relative left-1/2 my-10 w-screen max-w-bleed -translate-x-1/2 px-6"
-    >
+    <figure ref={ref} className="my-10 w-full">
       <div
         className={`diagram-draw overflow-x-auto rounded-lg border border-hairline bg-surface p-4 sm:p-6 ${
           drawn ? "is-drawn" : ""
