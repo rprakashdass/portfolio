@@ -3,7 +3,6 @@ import { DiagramFrame } from "@/components/site/DiagramFrame";
 import { PacketJourney } from "@/components/diagrams/PacketJourney";
 import { GitopsLoop } from "@/components/diagrams/GitopsLoop";
 import { KubernetesApply } from "@/components/diagrams/KubernetesApply";
-import { IsolatedClusters } from "@/components/diagrams/IsolatedClusters";
 
 /** Internal links navigate client-side; external links behave normally. */
 function Anchor({
@@ -46,6 +45,5 @@ export const mdxComponents = {
   PacketJourney,
   GitopsLoop,
   KubernetesApply,
-  IsolatedClusters,
   StillLearning,
 };
