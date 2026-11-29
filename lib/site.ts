@@ -8,7 +8,6 @@ export const site = {
   email: "rprakashdass@gmail.com",
   github: "https://github.com/rprakashdass",
   linkedin: "https://linkedin.com/in/rprakashdass",
-  resume: "/resume/PrakashDass_Resume_2025.pdf",
 } as const;
 
 export const nav = [

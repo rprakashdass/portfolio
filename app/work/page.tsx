@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Prakash Dass — platform engineer. Current role, experience, education, selected work, and résumé in one place.",
+    "Prakash Dass — platform engineer. Platform work, education, community leadership, and selected technical writing.",
 };
 
 type Job = { role: string; org: string; period: string; note: string };
@@ -131,9 +131,6 @@ export default function WorkPage() {
           </a>
           <a href={site.github} className="hover:text-signal">
             GitHub
-          </a>
-          <a href={site.resume} className="hover:text-signal">
-            Résumé (PDF)
           </a>
         </div>
       </section>
